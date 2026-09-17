@@ -19,8 +19,27 @@ extension UUID {
     /// - Returns: `UUID` configured as `v5` based on the inputs.
     public static func v5(namespace: UUID, name: String) -> UUID {
         // Combine namespace and name into the same data object
-        var namespaceID = namespace.uuid
-        var data = withUnsafeBytes(of: &namespaceID) { Data($0) }
+        let namespaceID = namespace.uuid
+
+        var data = Data([
+            namespaceID.0,
+            namespaceID.1,
+            namespaceID.2,
+            namespaceID.3,
+            namespaceID.4,
+            namespaceID.5,
+            namespaceID.6,
+            namespaceID.7,
+            namespaceID.8,
+            namespaceID.9,
+            namespaceID.10,
+            namespaceID.11,
+            namespaceID.12,
+            namespaceID.13,
+            namespaceID.14,
+            namespaceID.15,
+        ])
+
         data.append(contentsOf: name.utf8)
 
         // Hash with SHA-1
