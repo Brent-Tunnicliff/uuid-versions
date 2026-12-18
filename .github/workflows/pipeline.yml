@@ -46,7 +46,8 @@ jobs:
         run_on: [
           "ubuntu-latest",
           "macos-latest",
-          "windows-latest",
+          # A bug with windows-latest <https://github.com/actions/runner-images/issues/15367>
+          "windows-2022",
         ]
     uses: Brent-Tunnicliff/workflow-common-apple/.github/workflows/swift.yml@v2
     with:
